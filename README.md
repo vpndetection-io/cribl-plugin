@@ -5,7 +5,9 @@
 
 ## About This Pack
 
-Somebody signs in to a school's grade book as a teacher and changes forty marks. The log has the teacher's name and an address, and by the time the event reaches your SIEM it also says that the address is a Tor node:
+See whether an address in your logs is a VPN, Tor, a proxy or a privacy relay before the event reaches your SIEM, in [Cribl Stream](https://cribl.io/stream/).
+
+Say somebody signs in to a school's grade book as a teacher and changes forty marks. The log has the teacher's name and an address, and Cribl passes the event on with one thing more:
 
 ```json
 {
@@ -16,7 +18,7 @@ Somebody signs in to a school's grade book as a teacher and changes forty marks.
 }
 ```
 
-This Pack writes that into each event as it passes through [Cribl Stream](https://cribl.io/stream/). It says whether the source and the destination address are a VPN, Tor, a proxy, a privacy relay, a server, a bot or a CDN. The answers come from [VPNDetection](https://vpndetection.io/?utm_source=readme&utm_medium=referral&utm_campaign=cribl-plugin)'s databases, which Cribl's own GeoIP Function reads on your Workers, so no event waits for a request and no address is sent to anybody.
+That address is a Tor node. The Pack says it of the source and the destination of each event, and also marks servers, bots and CDNs. The answers come from [VPNDetection](https://vpndetection.io/?utm_source=readme&utm_medium=referral&utm_campaign=cribl-plugin)'s databases, which Cribl's own GeoIP Function reads on your Workers, so no event waits for a request and no address is sent to anybody.
 
 It works on whatever logs an IP address: firewalls, web servers, sign-in logs, AWS CloudTrail, Zeek.
 
