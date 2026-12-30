@@ -1,0 +1,258 @@
+output: default
+groups: {}
+asyncFuncTimeout: 1000
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        Writes into each event what its source and destination addresses are behind: a VPN, Tor, a proxy, a privacy relay, a server, a bot or a CDN.
+
+        1. Finds the two addresses under the names that common log formats give them. A private one is not looked up.
+        2. Asks each VPNDetection database about both. There is one GeoIP function a database, and turning one off leaves its fields out.
+        3. Writes the answers as src_ip_* and dest_ip_* fields. A flag is only ever true: without one, the address is not in that database, or you have not loaded it.
+
+        Until you run the update that the README describes, each function reads a small example that knows documentation addresses alone.
+  - id: eval
+    filter: "true"
+    disabled: false
+    description: Find the source and destination addresses, the first one where a field holds several. Add your own field names here.
+    conf:
+      add:
+        - disabled: false
+          name: __src
+          value: src_ip || srcip || source_ip || sourceIPAddress || SourceIp || clientip || client_ip || c_ip || remote_addr || (source && source.ip) || (src_endpoint && src_endpoint.ip) || (id && id.orig_h) || __e['id.orig_h'] || src
+        - disabled: false
+          name: __dest
+          value: dest_ip || dstip || destination_ip || DestinationIp || (destination && destination.ip) || (dst_endpoint && dst_endpoint.ip) || (id && id.resp_h) || __e['id.resp_h'] || dst || dest
+        - disabled: false
+          name: __src
+          value: |-
+            (/^\[?(?:::ffff:)?(\d+\.\d+\.\d+\.\d+|[\da-f:]*:[\da-f:.]*)(?=$|[\],:\s])/i.exec([].concat(__src || []).join().trim()) || [])[1]
+        - disabled: false
+          name: __src
+          value: "__src && !C.Net.isPrivate(__src) ? __src : undefined"
+        - disabled: false
+          name: __dest
+          value: |-
+            (/^\[?(?:::ffff:)?(\d+\.\d+\.\d+\.\d+|[\da-f:]*:[\da-f:.]*)(?=$|[\],:\s])/i.exec([].concat(__dest || []).join().trim()) || [])[1]
+        - disabled: false
+          name: __dest
+          value: "__dest && !C.Net.isPrivate(__dest) ? __dest : undefined"
+  - id: geoip
+    filter: __src || __dest
+    disabled: false
+    description: "Relay IP: whether each address is a privacy relay such as iCloud Private Relay, or a company gateway, and whose"
+    conf:
+      inField: __src
+      outField: __src_relay
+      additionalFields:
+        - extraInField: __dest
+          extraOutField: __dest_relay
+      file: relay_ip_v1_example.mmdb
+  - id: geoip
+    filter: __src || __dest
+    disabled: false
+    description: "Tor IP: whether each address is a Tor node"
+    conf:
+      inField: __src
+      outField: __src_tor
+      additionalFields:
+        - extraInField: __dest
+          extraOutField: __dest_tor
+      file: tor_ip_v1_example.mmdb
+  - id: geoip
+    filter: __src || __dest
+    disabled: false
+    description: "VPN IP: whether each address is a VPN, whose, and how sure that is"
+    conf:
+      inField: __src
+      outField: __src_vpn
+      additionalFields:
+        - extraInField: __dest
+          extraOutField: __dest_vpn
+      file: vpn_ip_v1_example.mmdb
+  - id: geoip
+    filter: __src || __dest
+    disabled: false
+    description: "Mobile Proxy IP: whether each address was a mobile proxy in the last 7 days"
+    conf:
+      inField: __src
+      outField: __src_mobproxy
+      additionalFields:
+        - extraInField: __dest
+          extraOutField: __dest_mobproxy
+      file: mobproxy_ip_7d_v1_example.mmdb
+  - id: geoip
+    filter: __src || __dest
+    disabled: false
+    description: "Residential Proxy IP: whether each address was a residential proxy in the last day"
+    conf:
+      inField: __src
+      outField: __src_resproxy
+      additionalFields:
+        - extraInField: __dest
+          extraOutField: __dest_resproxy
+      file: resproxy_ip_1d_v1_example.mmdb
+  - id: geoip
+    filter: __src || __dest
+    disabled: false
+    description: "ISP Proxy IP: whether each address is a proxy server on an internet provider's address space"
+    conf:
+      inField: __src
+      outField: __src_ispproxy
+      additionalFields:
+        - extraInField: __dest
+          extraOutField: __dest_ispproxy
+      file: ispproxy_ip_v1_example.mmdb
+  - id: geoip
+    filter: __src || __dest
+    disabled: false
+    description: "Public Proxy IP: whether each address was an open proxy in the last 7 days"
+    conf:
+      inField: __src
+      outField: __src_pubproxy
+      additionalFields:
+        - extraInField: __dest
+          extraOutField: __dest_pubproxy
+      file: pubproxy_ip_7d_v1_example.mmdb
+  - id: geoip
+    filter: __src || __dest
+    disabled: false
+    description: "Datacenter Proxy IP: whether each address was a datacenter proxy in the last 7 days"
+    conf:
+      inField: __src
+      outField: __src_dcproxy
+      additionalFields:
+        - extraInField: __dest
+          extraOutField: __dest_dcproxy
+      file: dcproxy_ip_7d_v1_example.mmdb
+  - id: geoip
+    filter: __src || __dest
+    disabled: false
+    description: "Hosting IP: whether each address is a server on a hosting network, and whose"
+    conf:
+      inField: __src
+      outField: __src_hosting
+      additionalFields:
+        - extraInField: __dest
+          extraOutField: __dest_hosting
+      file: hosting_ip_v1_example.mmdb
+  - id: geoip
+    filter: __src || __dest
+    disabled: false
+    description: "Bot IP: whether each address is a crawler or another bot, whose, and whether that is verified"
+    conf:
+      inField: __src
+      outField: __src_bot
+      additionalFields:
+        - extraInField: __dest
+          extraOutField: __dest_bot
+      file: bot_ip_v1_example.mmdb
+  - id: geoip
+    filter: __src || __dest
+    disabled: false
+    description: "CDN IP: whether each address belongs to a CDN, and which"
+    conf:
+      inField: __src
+      outField: __src_cdn
+      additionalFields:
+        - extraInField: __dest
+          extraOutField: __dest_cdn
+      file: cdn_ip_v1_example.mmdb
+  - id: eval
+    filter: __src
+    disabled: false
+    description: Write what the databases said of the source address. Turn off or rename the fields here.
+    conf:
+      add:
+        - disabled: false
+          name: src_ip_relay
+          value: "__src_relay ? true : src_ip_relay"
+        - disabled: false
+          name: src_ip_relay_provider
+          value: "(__src_relay || {}).provider || src_ip_relay_provider"
+        - disabled: false
+          name: src_ip_tor
+          value: "__src_tor ? true : src_ip_tor"
+        - disabled: false
+          name: src_ip_vpn
+          value: "__src_vpn ? true : src_ip_vpn"
+        - disabled: false
+          name: src_ip_vpn_provider
+          value: "(__src_vpn || {}).provider || src_ip_vpn_provider"
+        - disabled: false
+          name: src_ip_vpn_confidence
+          value: "(__src_vpn || {}).confidence || src_ip_vpn_confidence"
+        - disabled: false
+          name: src_ip_proxy
+          value: "[__src_mobproxy && 'mobile', __src_resproxy && 'residential', __src_ispproxy && 'isp', (__src_pubproxy || {}).exit == 'true' && 'public', __src_dcproxy && 'datacenter'].filter(Boolean).join() || src_ip_proxy"
+        - disabled: false
+          name: src_ip_hosting
+          value: "__src_hosting ? true : src_ip_hosting"
+        - disabled: false
+          name: src_ip_hosting_provider
+          value: "(__src_hosting || {}).provider || src_ip_hosting_provider"
+        - disabled: false
+          name: src_ip_bot
+          value: "__src_bot ? true : src_ip_bot"
+        - disabled: false
+          name: src_ip_bot_provider
+          value: "(__src_bot || {}).provider || src_ip_bot_provider"
+        - disabled: false
+          name: src_ip_bot_identity
+          value: "(__src_bot || {}).identity || src_ip_bot_identity"
+        - disabled: false
+          name: src_ip_cdn
+          value: "__src_cdn ? true : src_ip_cdn"
+        - disabled: false
+          name: src_ip_cdn_provider
+          value: "(__src_cdn || {}).provider || src_ip_cdn_provider"
+  - id: eval
+    filter: __dest
+    disabled: false
+    description: Write what the databases said of the destination address. Turn off or rename the fields here.
+    conf:
+      add:
+        - disabled: false
+          name: dest_ip_relay
+          value: "__dest_relay ? true : dest_ip_relay"
+        - disabled: false
+          name: dest_ip_relay_provider
+          value: "(__dest_relay || {}).provider || dest_ip_relay_provider"
+        - disabled: false
+          name: dest_ip_tor
+          value: "__dest_tor ? true : dest_ip_tor"
+        - disabled: false
+          name: dest_ip_vpn
+          value: "__dest_vpn ? true : dest_ip_vpn"
+        - disabled: false
+          name: dest_ip_vpn_provider
+          value: "(__dest_vpn || {}).provider || dest_ip_vpn_provider"
+        - disabled: false
+          name: dest_ip_vpn_confidence
+          value: "(__dest_vpn || {}).confidence || dest_ip_vpn_confidence"
+        - disabled: false
+          name: dest_ip_proxy
+          value: "[__dest_mobproxy && 'mobile', __dest_resproxy && 'residential', __dest_ispproxy && 'isp', (__dest_pubproxy || {}).entry == 'true' && 'public', __dest_dcproxy && 'datacenter'].filter(Boolean).join() || dest_ip_proxy"
+        - disabled: false
+          name: dest_ip_hosting
+          value: "__dest_hosting ? true : dest_ip_hosting"
+        - disabled: false
+          name: dest_ip_hosting_provider
+          value: "(__dest_hosting || {}).provider || dest_ip_hosting_provider"
+        - disabled: false
+          name: dest_ip_bot
+          value: "__dest_bot ? true : dest_ip_bot"
+        - disabled: false
+          name: dest_ip_bot_provider
+          value: "(__dest_bot || {}).provider || dest_ip_bot_provider"
+        - disabled: false
+          name: dest_ip_bot_identity
+          value: "(__dest_bot || {}).identity || dest_ip_bot_identity"
+        - disabled: false
+          name: dest_ip_cdn
+          value: "__dest_cdn ? true : dest_ip_cdn"
+        - disabled: false
+          name: dest_ip_cdn_provider
+          value: "(__dest_cdn || {}).provider || dest_ip_cdn_provider"

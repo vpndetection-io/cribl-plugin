@@ -1,0 +1,6 @@
+vpndetection:
+  sampleName: vpndetection_ip_enrichment.log
+  description: Firewall, web server, CloudTrail, ECS, Zeek and OCSF events between addresses kept for documentation
+  created: 1798588800000
+  size: 23724
+  numEvents: 120
