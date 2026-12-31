@@ -4,5 +4,35 @@ asyncFuncTimeout: 1000
 functions:
   - id: eval
     filter: "true"
-    disabled: true
-    conf: {}
+    disabled: false
+    description: Clear the Pack's fields even when the event has no address to look up.
+    conf:
+      remove:
+        - src_ip_relay
+        - src_ip_relay_provider
+        - src_ip_tor
+        - src_ip_vpn
+        - src_ip_vpn_provider
+        - src_ip_vpn_confidence
+        - src_ip_proxy
+        - src_ip_hosting
+        - src_ip_hosting_provider
+        - src_ip_bot
+        - src_ip_bot_provider
+        - src_ip_bot_identity
+        - src_ip_cdn
+        - src_ip_cdn_provider
+        - dest_ip_relay
+        - dest_ip_relay_provider
+        - dest_ip_tor
+        - dest_ip_vpn
+        - dest_ip_vpn_provider
+        - dest_ip_vpn_confidence
+        - dest_ip_proxy
+        - dest_ip_hosting
+        - dest_ip_hosting_provider
+        - dest_ip_bot
+        - dest_ip_bot_provider
+        - dest_ip_bot_identity
+        - dest_ip_cdn
+        - dest_ip_cdn_provider

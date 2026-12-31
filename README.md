@@ -126,7 +126,7 @@ A field that holds a list, as `X-Forwarded-For` does, is looked up by its first 
 
 ## Fields
 
-`dest_ip_*` has the same ones for the destination. The last two Eval Functions write them, a row each, so that is where you rename one or turn it off.
+`dest_ip_*` has the same ones for the destination. The last two Eval Functions write them, a row each. If you rename one there, change its name in **Remove fields** in the first Eval and in the `passthru` Pipeline too.
 
 | Field | What it says | Database |
 | --- | --- | --- |
@@ -138,7 +138,7 @@ A field that holds a list, as `X-Forwarded-For` does, is looked up by its first 
 | `src_ip_bot`, `src_ip_bot_provider`, `src_ip_bot_identity` | A crawler or another bot, and who runs it. Believe the name only when the identity is `verified` | Bot IP |
 | `src_ip_cdn`, `src_ip_cdn_provider` | A CDN, and which | CDN IP |
 
-**A flag is only ever `true`.** An event without `src_ip_vpn` came from an address that isn't in VPN IP, or you haven't loaded VPN IP, and the two look the same. If an event had a field of that name before, it keeps its value unless we have an answer.
+**A flag is only ever `true`.** An event without `src_ip_vpn` came from an address that isn't in VPN IP, or you haven't loaded VPN IP, and the two look the same. The Pack clears the fields in the table and their `dest_ip_` counterparts on every event, even one without an address. If you need a value from your log under one of those names, rename it before the event reaches the Pack.
 
 An open proxy often takes connections on one address and sends them on from another. So `public` on a source means that traffic comes out there, and on a destination that the proxy listens there.
 

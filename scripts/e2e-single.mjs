@@ -100,11 +100,18 @@ for (const event of [
 ]) {
     assert.equal((await one(event)).src_ip_tor, true, JSON.stringify(event));
 }
-// What an event already said stays where nothing was found, and gives way where something was.
-assert.deepEqual(await one({ src_ip: '10.0.0.1', src_ip_vpn: false, src_ip_vpn_provider: 'ours' }), {
-    src_ip_vpn: false,
-    src_ip_vpn_provider: 'ours',
+// Only the databases can set these fields, even if a parser already filled them on both sides.
+const incoming = Object.fromEntries(fields.map((name) => [name, 'old']));
+assert.deepEqual(await one({ ...incoming, src_ip: '198.51.100.1', dest_ip: '203.0.113.50', src_ip_note: 'keep' }), {
+    src_ip_hosting: true,
+    src_ip_hosting_provider: 'example_hosting',
+    dest_ip_proxy: 'residential',
+    src_ip_note: 'keep',
 });
+assert.deepEqual(await one({ ...incoming, src_ip: '10.0.0.1', dest_ip: 'invalid' }), {});
+assert.deepEqual(await preview({ pipelineId: 'passthru', events: [{ _raw: 'x', ...incoming, dest_ip_note: 'keep' }] }), [
+    { dest_ip_note: 'keep' },
+]);
 assert.equal((await one({ src_ip: '198.51.100.10', src_ip_vpn: false })).src_ip_vpn, true);
 
 const api = databaseApi(8080);

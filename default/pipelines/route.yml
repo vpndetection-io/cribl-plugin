@@ -18,7 +18,7 @@ routes:
     final: true
     disabled: false
     pipeline: passthru
-    description: Everything else goes on as it came
+    description: Events with no address go on without the Pack's fields
     clones: []
     enableOutputExpression: false
     outputExpression: null
