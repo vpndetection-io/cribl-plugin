@@ -214,7 +214,7 @@ functions:
   - id: eval
     filter: __src
     disabled: false
-    description: Write what the databases said of the source address. Turn off or rename the fields here.
+    description: Write what the databases said of the source address. If you rename one here, rename it in Remove fields in the first Eval and in passthru too.
     conf:
       add:
         - disabled: false
@@ -262,7 +262,7 @@ functions:
   - id: eval
     filter: __dest
     disabled: false
-    description: Write what the databases said of the destination address. Turn off or rename the fields here.
+    description: Write what the databases said of the destination address. If you rename one here, rename it in Remove fields in the first Eval and in passthru too.
     conf:
       add:
         - disabled: false
