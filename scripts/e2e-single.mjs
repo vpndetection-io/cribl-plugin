@@ -75,6 +75,7 @@ for (const event of [
     { src_ip: '::ffff:10.0.0.1' },
     // A GeoIP function drops an event whose address isn't text, so none may reach one.
     { src_ip: 12 },
+    { src_ip: `${':'.repeat(30_000)}x` },
     { src_ip: { v4: '198.51.100.66' } },
     { src_ip: 'aa:bb:cc:dd:ee:ff' },
     // Nor is one cut down to another address, which would get that one's answer.

@@ -28,14 +28,14 @@ functions:
         - disabled: false
           name: __src
           value: |-
-            (/^\[?(?:::ffff:(?=\d+\.))?((?:\d+\.){3}\d+(?=$|[\],:\s]|\/32\b)|[\da-f:]*:[\da-f:.]*(?=$|[\],\s%]|\/128\b))/i.exec([].concat(__src || []).join().trim()) || [])[1]
+            (/^\[?(?:::ffff:(?=\d+\.))?((?:\d+\.){3}\d+(?=$|[\],:\s]|\/32\b)|(?=[\da-f]*:)[\da-f:.]{2,45}(?=$|[\],\s%]|\/128\b))/i.exec([].concat(__src || []).join().trim()) || [])[1]
         - disabled: false
           name: __src
           value: "__src && !C.Net.isPrivate(__src) ? __src : undefined"
         - disabled: false
           name: __dest
           value: |-
-            (/^\[?(?:::ffff:(?=\d+\.))?((?:\d+\.){3}\d+(?=$|[\],:\s]|\/32\b)|[\da-f:]*:[\da-f:.]*(?=$|[\],\s%]|\/128\b))/i.exec([].concat(__dest || []).join().trim()) || [])[1]
+            (/^\[?(?:::ffff:(?=\d+\.))?((?:\d+\.){3}\d+(?=$|[\],:\s]|\/32\b)|(?=[\da-f]*:)[\da-f:.]{2,45}(?=$|[\],\s%]|\/128\b))/i.exec([].concat(__dest || []).join().trim()) || [])[1]
         - disabled: false
           name: __dest
           value: "__dest && !C.Net.isPrivate(__dest) ? __dest : undefined"

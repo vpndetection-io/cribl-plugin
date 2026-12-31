@@ -176,7 +176,7 @@ async function nothingPending() {
     if (deployed(newest)) {
         return;
     }
-    if (newest?.message.startsWith(signature) && deployed(previous)) {
+    if (isOurs(newest?.message) && deployed(previous)) {
         await deploy(newest.hash);
         return;
     }
@@ -281,10 +281,25 @@ function messageOf(files) {
     return `${signature}${files.join(', ')}`;
 }
 
-// landed is the commit of these files, where it is the newest.
+// isOurs tells an update's commit from a colleague's whose message begins like one.
+function isOurs(message = '') {
+    return message.startsWith(signature) && message.slice(signature.length).trim().split(', ').every(databaseOf);
+}
+
+// landed is the commit of these files, where it is the newest. Without an answer it throws, since an undo on top of a
+// commit that did land would stop every later update.
 async function landed(files) {
-    const { items } = await cribl('GET', `/m/${group}/version?count=1`).catch(() => ({ items: [] }));
-    return items[0]?.message.trim() === messageOf(files) ? items[0].hash : undefined;
+    for (let tries = 1; ; tries++) {
+        try {
+            const { items } = await cribl('GET', `/m/${group}/version?count=1`);
+            return items[0]?.message.trim() === messageOf(files) ? items[0].hash : undefined;
+        } catch (error) {
+            if (tries === 6) {
+                throw error;
+            }
+            await new Promise((resolve) => setTimeout(resolve, 5000));
+        }
+    }
 }
 
 function deploy(version) {

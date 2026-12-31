@@ -176,7 +176,7 @@ await cribl('PATCH', `${scope}/pipelines/colleague`, {
     id: 'colleague',
     conf: { output: 'default', description: 'one', functions: [] },
 });
-await commit('VPNDetection: an update that was never deployed', theirs);
+await commit('VPNDetection: tor_ip_v1_20261224.mmdb', theirs);
 const {
     items: [job],
 } = await cribl('POST', `${scope}/jobs`, { id: collector.id, run: { mode: 'run', logLevel: 'info' } });
@@ -205,7 +205,7 @@ await cribl('PATCH', `${scope}/pipelines/colleague`, {
 let midway;
 Object.assign(api, {
     updated: '2026-12-25',
-    onDownload: async () => (midway ??= await commit("a colleague's, midway", theirs)),
+    onDownload: async () => (midway ??= await commit("VPNDetection: a colleague's, midway", theirs)),
 });
 const overtaken = await update(env);
 assert.deepEqual(

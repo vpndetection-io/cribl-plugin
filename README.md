@@ -156,6 +156,11 @@ Import the new version over the old one. Cribl asks before it overwrites the Pac
 
 ## Release Notes
 
+### Version 1.0.1 - 2026-12-31
+
+- An address field filled with thousands of colons no longer holds up a Worker
+- An update looks again for its own commit while the Leader doesn't answer, and leaves a colleague's commits alone whatever their message
+
 ### Version 1.0.0 - 2026-12-30
 
 - Initial release
