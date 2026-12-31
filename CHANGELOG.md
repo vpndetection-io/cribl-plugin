@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.2 - 2026-12-31
+
+### Fixes
+
+- Use only database answers for the Pack's fields ([`4b7d2d3`](https://github.com/vpndetection-io/cribl-plugin/commit/4b7d2d30e0813cca471c84635312d2ea5038a44d))
+
 ## 1.0.1 - 2026-12-31
 
 ### Fixes

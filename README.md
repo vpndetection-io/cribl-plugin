@@ -156,6 +156,10 @@ Import the new version over the old one. Cribl asks before it overwrites the Pac
 
 ## Release Notes
 
+### Version 1.0.2 - 2026-12-31
+
+- A log can't mark its own address as a privacy relay anymore. Rename any fields you want to keep that share a name with the Pack's fields before you upgrade.
+
 ### Version 1.0.1 - 2026-12-31
 
 - An address field filled with thousands of colons no longer holds up a Worker
