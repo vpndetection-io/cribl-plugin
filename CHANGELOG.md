@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.3 - 2027-01-01
+
+### Fixes
+
+- An event no longer leaves the Pack with empty `src_ip_*` and `dest_ip_*` fields that no database filled ([`40c24a7`](https://github.com/vpndetection-io/cribl-plugin/commit/40c24a76dd8b4962ac2a11f7ab01a0d9d62d86a4), [`640b8a4`](https://github.com/vpndetection-io/cribl-plugin/commit/640b8a4f99027c3ef0ed8aa1e614948c12927333), [`6af7435`](https://github.com/vpndetection-io/cribl-plugin/commit/6af7435c6bc282de5d34c0b9a1ce6fdccc87618e))
+
 ## 1.0.2 - 2026-12-31
 
 ### Fixes

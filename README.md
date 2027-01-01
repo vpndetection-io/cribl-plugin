@@ -156,6 +156,10 @@ Import the new version over the old one. Cribl asks before it overwrites the Pac
 
 ## Release Notes
 
+### Version 1.0.3 - 2027-01-01
+
+- An event the Pack has nothing to say about no longer leaves it with empty `src_ip_*` and `dest_ip_*` fields. If you renamed a field, make the change again in the Code Functions of both Pipelines after you import this version.
+
 ### Version 1.0.2 - 2026-12-31
 
 - A log can't mark its own address as a privacy relay anymore. Rename any fields you want to keep that share a name with the Pack's fields before you upgrade.
