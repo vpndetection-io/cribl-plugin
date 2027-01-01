@@ -188,5 +188,35 @@ assert.equal(ended.lines.filter((line) => line.result === 'updated').length, 8);
 Object.assign(api, { updated: '2026-12-26' });
 const refused = await update({ ...env, VPNDETECTION_API_KEY: 'wrong' });
 assert.deepEqual([refused.code, refused.lines[0].reason.includes('does not accept the key')], [1, true]);
+// The names are read inside the Pipeline, before the preview serializes the event and drops the empty ones: a field
+// set to undefined still shows in a schema check. A miss and an event with no address may gain none of ours.
+const untouched = [
+    { _raw: 'miss', src_ip: '8.8.8.8', dest_ip: '9.9.9.9' },
+    { _raw: 'no address' },
+    { _raw: 'miss with old answers', ...incoming, src_ip: '8.8.8.8', dest_ip: '9.9.9.9' },
+    { _raw: 'no address, old answers', ...incoming },
+];
+for (const pipelineId of [pipeline, 'passthru']) {
+    const path = `/p/${pack}/pipelines/${pipelineId}`;
+    const {
+        items: [pipe],
+    } = await cribl('GET', path);
+    pipe.conf.functions.push({
+        id: 'eval',
+        filter: 'true',
+        disabled: false,
+        conf: { add: [{ name: 'src_ip_keys', value: 'Object.keys(__e)' }] },
+    });
+    await cribl('PATCH', path, pipe);
+    // The default route takes no event with an address, so passthru is asked about those without one.
+    const events = untouched.filter((event) => pipelineId === pipeline || !event.src_ip);
+    for (const [i, row] of (await preview({ pipelineId, events })).entries()) {
+        const added = row.src_ip_keys.filter((key) => fields.includes(key));
+        assert.deepEqual(added, [], `${pipelineId}, ${events[i]._raw}`);
+    }
+}
+// Only the names the Pack writes are deleted.
+const kept = await preview({ pipelineId: 'passthru', events: [{ _raw: 'x', src_ip_note: 'keep', dest_ip_note: 'keep' }] });
+assert.deepEqual([kept[0].src_ip_note, kept[0].dest_ip_note], ['keep', 'keep']);
 console.log('ok: in a single instance, the sample events show every field and the databases are replaced');
 process.exit(0);
