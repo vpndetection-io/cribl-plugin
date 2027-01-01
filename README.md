@@ -126,7 +126,7 @@ A field that holds a list, as `X-Forwarded-For` does, is looked up by its first 
 
 ## Fields
 
-`dest_ip_*` has the same ones for the destination. The two Eval Functions near the end write them, a row each. The Code Function at the start of each Pipeline, `passthru` included, deletes them first, and the last one of the enrichment Pipeline deletes those no database filled. If you rename one, change its name in all of them, and keep to letters, digits and underscores: a Code Function line with a dot in its name deletes no nested field. To keep a value of your own under one of these names, turn off its row in the Eval and remove its lines from the Code Functions. Turning off a GeoIP Function alone still deletes the field.
+The table gives the source fields. For the destination, replace `src_ip_` with `dest_ip_`.
 
 | Field | What it says | Database |
 | --- | --- | --- |
@@ -138,7 +138,13 @@ A field that holds a list, as `X-Forwarded-For` does, is looked up by its first 
 | `src_ip_bot`, `src_ip_bot_provider`, `src_ip_bot_identity` | A crawler or another bot, and who runs it. Believe the name only when the identity is `verified` | Bot IP |
 | `src_ip_cdn`, `src_ip_cdn_provider` | A CDN, and which | CDN IP |
 
-**A flag is only ever `true`.** An event without `src_ip_vpn` came from an address that isn't in VPN IP, or you haven't loaded VPN IP, and the two look the same. The Pack clears the fields in the table and their `dest_ip_` counterparts on every event, even one without an address. If you need a value from your log under one of those names, rename it before the event reaches the Pack.
+**A flag is only ever `true`.** An event without `src_ip_vpn` came from an address that isn't in VPN IP, or you haven't loaded VPN IP, and the two look the same.
+
+The Pack clears these fields on every event, even one without an address. If your log already uses one of those names, rename the field before it reaches the Pack. Turning off a GeoIP Function alone still clears the field.
+
+To rename a Pack field, change its row in the Eval Function that writes it and its lines in all three Code Functions, at both ends of the enrichment Pipeline and at the start of `passthru`. Stick to letters, digits and underscores since the Code Functions can't clear nested fields.
+
+To leave a field entirely to your log, turn off its Eval row and remove its lines from all three Code Functions.
 
 An open proxy often takes connections on one address and sends them on from another. So `public` on a source means that traffic comes out there, and on a destination that the proxy listens there.
 
@@ -158,7 +164,7 @@ Import the new version over the old one. Cribl asks before it overwrites the Pac
 
 ### Version 1.0.3 - 2027-01-01
 
-- An event the Pack has nothing to say about no longer leaves it with empty `src_ip_*` and `dest_ip_*` fields. If you renamed a field, make the change again in the Code Functions of both Pipelines after you import this version.
+- The Pack no longer adds empty `src_ip_*` and `dest_ip_*` fields when a lookup finds nothing or an event has no address. If you renamed a field, repeat the change in its Eval and all three Code Functions after you import this version.
 
 ### Version 1.0.2 - 2026-12-31
 

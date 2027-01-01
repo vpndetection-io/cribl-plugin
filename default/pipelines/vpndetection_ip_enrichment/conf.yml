@@ -219,7 +219,7 @@ functions:
   - id: eval
     filter: __src
     disabled: false
-    description: Write what the databases said of the source address. If you rename one here, rename it in the Code Function at the start of this Pipeline and of passthru too.
+    description: Write the results for the source address. If you rename a field here, change its name in the Code Functions at both ends of this Pipeline and at the start of passthru.
     conf:
       add:
         - disabled: false
@@ -267,7 +267,7 @@ functions:
   - id: eval
     filter: __dest
     disabled: false
-    description: Write what the databases said of the destination address. If you rename one here, rename it in the Code Function at the start of this Pipeline and of passthru too.
+    description: Write the results for the destination address. If you rename a field here, change its name in the Code Functions at both ends of this Pipeline and at the start of passthru.
     conf:
       add:
         - disabled: false

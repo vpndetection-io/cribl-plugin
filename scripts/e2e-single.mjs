@@ -210,7 +210,9 @@ for (const pipelineId of [pipeline, 'passthru']) {
     await cribl('PATCH', path, pipe);
     // The default route takes no event with an address, so passthru is asked about those without one.
     const events = untouched.filter((event) => pipelineId === pipeline || !event.src_ip);
-    for (const [i, row] of (await preview({ pipelineId, events })).entries()) {
+    const rows = await preview({ pipelineId: pipelineId, events: events });
+    assert.equal(rows.length, events.length, `${pipelineId} must return every event`);
+    for (const [i, row] of rows.entries()) {
         const added = row.src_ip_keys.filter((key) => fields.includes(key));
         assert.deepEqual(added, [], `${pipelineId}, ${events[i]._raw}`);
     }
