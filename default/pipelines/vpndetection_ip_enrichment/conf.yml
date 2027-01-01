@@ -312,3 +312,37 @@ functions:
         - disabled: false
           name: dest_ip_cdn_provider
           value: "(__dest_cdn || {}).provider || undefined"
+  - id: code
+    filter: "true"
+    disabled: false
+    description: Delete the fields that no database filled, which the two Functions above leave on the event with no value.
+    conf:
+      code: |-
+        if (__e['src_ip_relay'] === undefined) delete __e['src_ip_relay'];
+        if (__e['src_ip_relay_provider'] === undefined) delete __e['src_ip_relay_provider'];
+        if (__e['src_ip_tor'] === undefined) delete __e['src_ip_tor'];
+        if (__e['src_ip_vpn'] === undefined) delete __e['src_ip_vpn'];
+        if (__e['src_ip_vpn_provider'] === undefined) delete __e['src_ip_vpn_provider'];
+        if (__e['src_ip_vpn_confidence'] === undefined) delete __e['src_ip_vpn_confidence'];
+        if (__e['src_ip_proxy'] === undefined) delete __e['src_ip_proxy'];
+        if (__e['src_ip_hosting'] === undefined) delete __e['src_ip_hosting'];
+        if (__e['src_ip_hosting_provider'] === undefined) delete __e['src_ip_hosting_provider'];
+        if (__e['src_ip_bot'] === undefined) delete __e['src_ip_bot'];
+        if (__e['src_ip_bot_provider'] === undefined) delete __e['src_ip_bot_provider'];
+        if (__e['src_ip_bot_identity'] === undefined) delete __e['src_ip_bot_identity'];
+        if (__e['src_ip_cdn'] === undefined) delete __e['src_ip_cdn'];
+        if (__e['src_ip_cdn_provider'] === undefined) delete __e['src_ip_cdn_provider'];
+        if (__e['dest_ip_relay'] === undefined) delete __e['dest_ip_relay'];
+        if (__e['dest_ip_relay_provider'] === undefined) delete __e['dest_ip_relay_provider'];
+        if (__e['dest_ip_tor'] === undefined) delete __e['dest_ip_tor'];
+        if (__e['dest_ip_vpn'] === undefined) delete __e['dest_ip_vpn'];
+        if (__e['dest_ip_vpn_provider'] === undefined) delete __e['dest_ip_vpn_provider'];
+        if (__e['dest_ip_vpn_confidence'] === undefined) delete __e['dest_ip_vpn_confidence'];
+        if (__e['dest_ip_proxy'] === undefined) delete __e['dest_ip_proxy'];
+        if (__e['dest_ip_hosting'] === undefined) delete __e['dest_ip_hosting'];
+        if (__e['dest_ip_hosting_provider'] === undefined) delete __e['dest_ip_hosting_provider'];
+        if (__e['dest_ip_bot'] === undefined) delete __e['dest_ip_bot'];
+        if (__e['dest_ip_bot_provider'] === undefined) delete __e['dest_ip_bot_provider'];
+        if (__e['dest_ip_bot_identity'] === undefined) delete __e['dest_ip_bot_identity'];
+        if (__e['dest_ip_cdn'] === undefined) delete __e['dest_ip_cdn'];
+        if (__e['dest_ip_cdn_provider'] === undefined) delete __e['dest_ip_cdn_provider'];

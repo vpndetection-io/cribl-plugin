@@ -126,7 +126,7 @@ A field that holds a list, as `X-Forwarded-For` does, is looked up by its first 
 
 ## Fields
 
-`dest_ip_*` has the same ones for the destination. The last two Eval Functions write them, a row each, and the Code Function at the start of each Pipeline, `passthru` included, deletes them first. If you rename one, change its name in all of them, and keep to letters, digits and underscores: a Code Function line with a dot in its name deletes no nested field. To keep a value of your own under one of these names, turn off its row in the Eval and remove its line from both Code Functions. Turning off a GeoIP Function alone still deletes the field.
+`dest_ip_*` has the same ones for the destination. The two Eval Functions near the end write them, a row each. The Code Function at the start of each Pipeline, `passthru` included, deletes them first, and the last one of the enrichment Pipeline deletes those no database filled. If you rename one, change its name in all of them, and keep to letters, digits and underscores: a Code Function line with a dot in its name deletes no nested field. To keep a value of your own under one of these names, turn off its row in the Eval and remove its lines from the Code Functions. Turning off a GeoIP Function alone still deletes the field.
 
 | Field | What it says | Database |
 | --- | --- | --- |
