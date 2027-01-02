@@ -1,6 +1,6 @@
 {
   "name": "cc-stream-vpndetection-ip-enrichment",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "minLogStreamVersion": "4.18.0",
   "author": "VPNDetection",
   "description": "Marks the source and destination addresses in your events that are a VPN, Tor, a proxy, a privacy relay, a hosting network, a bot or a CDN, from VPNDetection's databases on your own Workers.",

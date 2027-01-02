@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.4 - 2027-01-02
+
+### Fixes
+
+- A refusal the updater has no words for, such as paused free downloads, is logged in the answer's own, which say what to do. It used to log the bare code ([`20c2289`](https://github.com/vpndetection-io/cribl-plugin/commit/20c228974cb071aec8df691e1ebaa79e82455724))
+
 ## 1.0.3 - 2027-01-01
 
 ### Fixes

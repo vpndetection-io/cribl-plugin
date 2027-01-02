@@ -17,7 +17,7 @@
 
 const { createHash } = require('node:crypto');
 
-const userAgent = 'vpndetection-cribl/1.0.3';
+const userAgent = 'vpndetection-cribl/1.0.4';
 const databases = process.env.VPNDETECTION_URL || 'https://api.vpndetection.io';
 const leader = (process.env.CRIBL_URL || 'http://127.0.0.1:9000').replace(/\/+$/, '');
 const group = process.env.CRIBL_GROUP || 'default';

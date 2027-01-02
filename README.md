@@ -162,6 +162,10 @@ Import the new version over the old one. Cribl asks before it overwrites the Pac
 
 ## Release Notes
 
+### Version 1.0.4 - 2027-01-02
+
+- When VPNDetection refuses a download, the log now has its own explanation where the script has none, such as what to do when your free downloads are paused
+
 ### Version 1.0.3 - 2027-01-01
 
 - The Pack no longer adds empty `src_ip_*` and `dest_ip_*` fields when a lookup finds nothing or an event has no address. If you renamed a field, repeat the change in its Eval and all three Code Functions after you import this version.
