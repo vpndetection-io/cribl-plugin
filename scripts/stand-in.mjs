@@ -68,6 +68,7 @@ export function databaseApi(port) {
         updated: '2026-12-23',
         unlicensed: ['resproxy_ip_1d_v1'],
         expired: [],
+        paused: [],
         downloads: [],
         agents: new Set(),
         swapped: false,
@@ -93,6 +94,9 @@ export function databaseApi(port) {
             case '/api/v1/database/metadata':
                 return answer(200, { id, updated: api.updated });
             case '/api/v1/database/download':
+                if (api.paused.includes(id)) {
+                    return answer(403, { rc: 'DOWNLOADS_PAUSED', message: "Your organization's free downloads are paused." });
+                }
                 if (api.unlicensed.includes(id) || api.expired.includes(id)) {
                     return answer(403, { rc: api.expired.includes(id) ? 'LICENSE_EXPIRED' : 'NOT_LICENSED' });
                 }

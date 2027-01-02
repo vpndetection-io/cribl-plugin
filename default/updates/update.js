@@ -385,8 +385,10 @@ const refusals = {
 
 // refusal is why VPNDetection didn't answer, with a missing license told apart from a failure.
 async function refusal(res) {
-    const { rc } = await res.json().catch(() => ({}));
-    const refused = new Error(refusals[rc] || `VPNDetection answered ${rc || res.status}`);
+    const { rc, message } = await res.json().catch(() => ({}));
+    // A refusal newer than this Pack explains itself.
+    const said = message ? `VPNDetection says: ${message}` : `VPNDetection answered ${rc || res.status}`;
+    const refused = new Error(refusals[rc] || said);
     refused.unlicensed = rc === 'NOT_LICENSED' || rc === 'LICENSE_EXPIRED';
     return refused;
 }

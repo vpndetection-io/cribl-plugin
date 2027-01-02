@@ -171,7 +171,7 @@ assert.equal(
 );
 
 // A license that ended fails the run, since its last build goes on answering.
-Object.assign(api, { updated: '2026-12-27', expired: ['vpn_ip_v1'] });
+Object.assign(api, { updated: '2026-12-27', expired: ['vpn_ip_v1'], paused: ['relay_ip_v1'] });
 const ended = await update(env);
 const expired = ended.lines.find((line) => line.database === 'vpn_ip_v1');
 assert.deepEqual(
@@ -182,7 +182,10 @@ assert.deepEqual(
     ],
     [1, 'failed', true],
 );
-assert.equal(ended.lines.filter((line) => line.result === 'updated').length, 8);
+// A refusal that the updater has no words of its own for is told in the answer's.
+const paused = ended.lines.find((line) => line.database === 'relay_ip_v1');
+assert.match(paused.reason, /VPNDetection says: Your organization's free downloads are paused/);
+assert.equal(ended.lines.filter((line) => line.result === 'updated').length, 7);
 
 // A wrong key changes nothing and says so.
 Object.assign(api, { updated: '2026-12-26' });
